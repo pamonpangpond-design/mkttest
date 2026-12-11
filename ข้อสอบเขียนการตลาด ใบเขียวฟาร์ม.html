@@ -1,0 +1,355 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ข้อสอบเขียนการตลาด ใบเขียวฟาร์ม</title>
+<meta name="claude:search" content="แบบฝึกข้อสอบเขียนวิชาการตลาดภาษาไทย มีเคสธุรกิจผักไฮโดรโปนิกส์ ให้เขียนตอบ SWOT, TOWS, STP, Persona, AIDA, Paid Owned Earned และ KPI เมื่อกดส่งจะแสดงคะแนนรวม คะแนนรายข้อ และจุดที่ผิดหรือขาด ลักษณะเป็นกระดาษข้อสอบพื้นสีอ่อนกับสีเขียวใบไม้">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600&family=Sarabun:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow exam-paper column. Case sheet first, six answer cards, then a score report that replaces the submit bar. */
+:root {
+  --paper: #F7F6F0;
+  --card: #FFFFFF;
+  --ink: #1F2723;
+  --muted: #5E6B64;
+  --line: #D9DDD3;
+  --leaf: #1E6B4F;
+  --leaf-soft: #E3F1EA;
+  --warn: #A5620A;
+  --warn-soft: #FBEFD9;
+  --bad: #A8322D;
+  --bad-soft: #F8E3E1;
+  --font-head: 'Prompt', 'Noto Sans Thai', system-ui, sans-serif;
+  --font-body: 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151A17; --card: #1D2420; --ink: #E7ECE8; --muted: #9AA8A0; --line: #34403A;
+    --leaf: #6FCB9F; --leaf-soft: #20352B; --warn: #E5B25D; --warn-soft: #3A2E17; --bad: #F08A84; --bad-soft: #3D2120;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #151A17; --card: #1D2420; --ink: #E7ECE8; --muted: #9AA8A0; --line: #34403A;
+  --leaf: #6FCB9F; --leaf-soft: #20352B; --warn: #E5B25D; --warn-soft: #3A2E17; --bad: #F08A84; --bad-soft: #3D2120;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 56px;
+}
+main { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.35; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1.02rem; }
+p { margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); font-size: .92rem; margin-top: 6px; }
+.meta b { color: var(--ink); font-weight: 600; }
+.sheet { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.sheet > h2 { color: var(--leaf); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.facts > div { min-width: 0; background: var(--paper); border-radius: 8px; padding: 12px 14px; }
+.facts h3 { margin-bottom: 4px; font-size: .95rem; color: var(--muted); }
+ul { margin: 0; padding-left: 1.2em; }
+li { margin: 2px 0; }
+.goal { background: var(--leaf-soft); border-radius: 8px; padding: 12px 14px; }
+.q { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.qhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.pts { font-size: .88rem; color: var(--leaf); font-weight: 600; white-space: nowrap; }
+.hint { color: var(--muted); font-size: .92rem; }
+textarea {
+  width: 100%; min-height: 150px; resize: vertical; font: inherit; font-size: 1rem; line-height: 1.6; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px;
+}
+textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+.count { align-self: flex-end; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button {
+  font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 20px; cursor: pointer; border: 1px solid var(--leaf);
+  background: var(--leaf); color: var(--paper); min-height: 44px;
+}
+button.ghost { background: transparent; color: var(--leaf); }
+button:hover { filter: brightness(1.08); }
+.err { color: var(--bad); font-size: .92rem; font-weight: 600; }
+#report { display: flex; flex-direction: column; gap: 14px; }
+#report[hidden] { display: none; }
+.total { background: var(--card); border: 2px solid var(--leaf); border-radius: 12px; padding: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.big { font-family: var(--font-head); font-weight: 600; font-size: 3rem; line-height: 1; color: var(--leaf); font-variant-numeric: tabular-nums; }
+.big small { font-size: 1.1rem; color: var(--muted); font-weight: 500; }
+.verdict { flex: 1; min-width: 200px; }
+.verdict b { display: block; font-family: var(--font-head); font-size: 1.15rem; }
+.note { background: var(--warn-soft); color: var(--ink); border-radius: 8px; padding: 10px 14px; font-size: .9rem; }
+.rcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.rtop { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rscore { font-family: var(--font-head); font-weight: 600; font-variant-numeric: tabular-nums; }
+.meter { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--leaf); }
+.checks { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.checks li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: start; margin: 0; font-size: .95rem; }
+.tag { text-align: center; border-radius: 6px; font-size: .78rem; font-weight: 600; padding: 2px 0; font-family: var(--font-head); }
+.tag.ok { background: var(--leaf-soft); color: var(--leaf); }
+.tag.part { background: var(--warn-soft); color: var(--warn); }
+.tag.no { background: var(--bad-soft); color: var(--bad); }
+.tip { color: var(--muted); display: block; font-size: .88rem; }
+details { border-top: 1px dashed var(--line); padding-top: 8px; }
+summary { cursor: pointer; font-weight: 600; color: var(--leaf); }
+details ul { margin-top: 6px; font-size: .92rem; }
+@media (max-width: 560px) { .facts { grid-template-columns: 1fr; } .big { font-size: 2.5rem; } body { font-size: 16px; } }
+@media (prefers-reduced-motion: no-preference) { .meter i { transition: width .5s ease; } }
+</style>
+
+<main>
+  <header>
+    <h1>ข้อสอบเขียน วิชาการตลาด</h1>
+    <div class="meta"><span>คะแนนเต็ม <b>30</b></span><span>เวลาแนะนำ <b>45 นาที</b></span><span>1 ข้อใหญ่ 6 ข้อย่อย</span></div>
+  </header>
+
+  <section class="sheet" aria-labelledby="case-h">
+    <h2 id="case-h">เคส: ใบเขียวฟาร์ม</h2>
+    <p>"ใบเขียวฟาร์ม" เป็นฟาร์มผักไฮโดรโปนิกส์ในเชียงใหม่ เปิดมา 2 ปี ขายผ่านตลาดนัดและเพจเฟซบุ๊ก มียอดขายประมาณ 120,000 บาทต่อเดือน เจ้าของต้องการขยายตลาดไปยังคนทำงานในกรุงเทพฯ</p>
+    <div class="facts">
+      <div>
+        <h3>ข้อมูลภายในฟาร์ม</h3>
+        <ul>
+          <li>ผักสดใหม่ ตัดแล้วส่งถึงลูกค้าภายใน 24 ชั่วโมง</li>
+          <li>ปลอดสารพิษ มีใบรับรองมาตรฐาน</li>
+          <li>เจ้าของเป็นผู้เชี่ยวชาญด้านเกษตร</li>
+          <li>งบการตลาดเพียง 15,000 บาทต่อเดือน</li>
+          <li>ไม่มีทีมทำคอนเทนต์ ค่าขนส่งไปกรุงเทพฯ สูง</li>
+          <li>คนนอกเชียงใหม่แทบไม่รู้จักแบรนด์</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ข้อมูลตลาดภายนอก</h3>
+        <ul>
+          <li>คนทำงานในกรุงเทพฯ ใส่ใจสุขภาพมากขึ้น นิยมคลีนและ meal prep</li>
+          <li>แพลตฟอร์มสั่งของและส่งของถึงบ้านเติบโตต่อเนื่อง</li>
+          <li>ซูเปอร์มาร์เก็ตออร์แกนิกขายผักราคาถูกกว่า</li>
+          <li>ฟาร์มอื่นเริ่มขายออนไลน์เหมือนกัน</li>
+          <li>ราคาและผลผลิตผันผวนตามฤดูกาลและสภาพอากาศ</li>
+        </ul>
+      </div>
+    </div>
+    <div class="goal"><b>เป้าหมาย:</b> เพิ่มยอดขายเป็น 300,000 บาทต่อเดือนภายใน 6 เดือน ด้วยงบแคมเปญรวม 60,000 บาท</div>
+    <p class="hint">คำสั่ง: ในฐานะที่ปรึกษาการตลาด จงเขียนแผนการตลาดสำหรับใบเขียวฟาร์มตามข้อย่อยด้านล่าง ใช้ข้อมูลจากเคสประกอบทุกข้อ และอธิบายเหตุผลทุกครั้ง</p>
+  </section>
+
+  <div id="questions" style="display:flex;flex-direction:column;gap:18px"></div>
+
+  <div class="bar" id="submitbar">
+    <button id="submit" type="button">ส่งคำตอบและดูคะแนน</button>
+    <button id="clear" type="button" class="ghost">ล้างคำตอบทั้งหมด</button>
+    <span class="err" id="err" role="alert"></span>
+  </div>
+
+  <section id="report" aria-live="polite" hidden></section>
+</main>
+
+<script>
+var ITEMS = [
+{ id:1, title:"ข้อ 1.1 SWOT", max:15, minChars:150,
+  prompt:"วิเคราะห์ SWOT ของใบเขียวฟาร์ม โดยแยกปัจจัยภายในและภายนอก",
+  hint:"ควรมีอย่างน้อยด้านละ 2 ข้อ และใส่รหัสกำกับ เช่น S1, W1, O1, T1",
+  ph:"จุดแข็ง (S): ...\nจุดอ่อน (W): ...\nโอกาส (O): ...\nอุปสรรค (T): ...",
+  model:["จุดแข็ง: ผักสดส่งใน 24 ชม., ปลอดสารมีใบรับรอง, เจ้าของเชี่ยวชาญ","จุดอ่อน: งบ 15,000 บาท, ไม่มีทีมคอนเทนต์, ค่าขนส่งสูง, คนไม่รู้จักแบรนด์","โอกาส: เทรนด์สุขภาพและ meal prep, แพลตฟอร์มส่งของเติบโต","อุปสรรค: ซูเปอร์มาร์เก็ตออร์แกนิกราคาถูกกว่า, ฟาร์มอื่นขายออนไลน์, ผลผลิตผันผวนตามฤดูกาล"] },
+{ id:2, title:"ข้อ 1.2 TOWS Matrix", max:20, minChars:220,
+  prompt:"สร้าง TOWS Matrix ให้ครบ 4 กลยุทธ์ (SO, WO, ST, WT) พร้อมอธิบายเหตุผลของแต่ละกลยุทธ์",
+  hint:"เขียนว่าจับคู่ปัจจัยใด (เช่น S1 + O1) แล้วจึงได้กลยุทธ์ใด เพราะอะไร",
+  ph:"SO: ...\nWO: ...\nST: ...\nWT: ...",
+  model:["SO: ใช้ผักสดส่งใน 24 ชม. (S1) ตอบเทรนด์สุขภาพกรุงเทพฯ (O1) จึงขายเป็นชุดผัก meal prep","WO: ใช้แพลตฟอร์มออนไลน์ต้นทุนต่ำ (O2) แก้ปัญหางบน้อยและคนไม่รู้จัก (W1, W4)","ST: ใช้ใบรับรองปลอดสาร (S2) สู้ซูเปอร์มาร์เก็ตที่ราคาถูกกว่า (T1) โดยเน้นคุณภาพ","WT: ลดค่าขนส่งด้วยการส่งรวมเป็นรอบและรับสมาชิกรายสัปดาห์ รับมือผลผลิตผันผวน"] },
+{ id:3, title:"ข้อ 1.3 STP และ Persona", max:15, minChars:160,
+  prompt:"กำหนด Segmentation, Targeting, Positioning และสร้าง Persona 1 คนของกลุ่มเป้าหมายหลัก",
+  hint:"Persona ควรมี ชื่อ อายุ อาชีพ รายได้ ไลฟ์สไตล์ Pain Point เป้าหมาย และช่องทางที่ใช้",
+  ph:"S: ...\nT: ...\nP: ...\nPersona: ...",
+  model:["S: แบ่งตามประชากรศาสตร์ (อายุ 25-40 ปี รายได้ปานกลางขึ้นไป) และพฤติกรรม (ใส่ใจสุขภาพ ทำอาหารเอง)","T: คนทำงานในกรุงเทพฯ ที่อยู่คอนโดและสั่งของออนไลน์เป็นประจำ","P: ผักสดจากฟาร์มส่งถึงบ้านใน 24 ชม. ปลอดสารและตรวจสอบได้","Persona: ชื่อ อายุ อาชีพ ไลฟ์สไตล์ ปัญหา (ผักซูเปอร์ไม่สด) เป้าหมาย ช่องทางที่ใช้"] },
+{ id:4, title:"ข้อ 1.4 แนวการสื่อสารด้วย AIDA", max:20, minChars:220,
+  prompt:"เสนอแนวการสื่อสารตามโมเดล AIDA ระบุเนื้อหาและช่องทางในแต่ละขั้น",
+  hint:"ทุกขั้นต้องมีทั้งช่องทางและเนื้อหา และต้องเหมาะกับกลุ่มเป้าหมายที่เลือก",
+  ph:"A (Attention): ...\nI (Interest): ...\nD (Desire): ...\nA (Action): ...",
+  model:["Attention: คลิปสั้นตัดผักสดจากฟาร์มบน TikTok/Reels และโฆษณา Facebook ถึงคนทำงานกรุงเทพฯ","Interest: เพจและ YouTube ให้สูตรคลีน meal prep และเล่าเรื่องฟาร์ม","Desire: รีวิวลูกค้า ชุดทดลองราคาพิเศษ ส่งฟรีรอบแรก","Action: สั่งผ่าน LINE OA หรือแพลตฟอร์มสั่งของ พร้อมคูปองหมดเขตใน 3 วัน"] },
+{ id:5, title:"ข้อ 1.5 Paid, Owned, Earned Media", max:10, minChars:90,
+  prompt:"แบ่งสื่อของแคมเปญเป็น Paid, Owned, Earned พร้อมตัวอย่างและสัดส่วนงบประมาณโดยประมาณ",
+  hint:"งบรวม 60,000 บาท ควรบอกว่าแต่ละกลุ่มใช้งบเท่าไรหรือกี่เปอร์เซ็นต์",
+  ph:"Paid: ...\nOwned: ...\nEarned: ...",
+  model:["Paid: โฆษณา Facebook/TikTok และจ้างอินฟลูเอนเซอร์สายสุขภาพ (ประมาณ 60-70% ของงบ)","Owned: เพจ LINE OA เว็บไซต์ ฉลากบนบรรจุภัณฑ์ (ต้นทุนต่ำ)","Earned: รีวิวลูกค้า การแชร์ และปากต่อปาก ที่ได้จากประสบการณ์ที่ดี"] },
+{ id:6, title:"ข้อ 1.6 KPI พร้อมเหตุผล", max:20, minChars:220,
+  prompt:"กำหนด KPI ให้ตรงกับแต่ละขั้นของ AIDA พร้อมเป้าหมายตัวเลข กรอบเวลา และเหตุผลที่เลือก",
+  hint:"KPI ที่ดีวัดได้ มีตัวเลขเป้าหมาย มีระยะเวลา และบอกว่าทำไมจึงเลือกตัวนี้",
+  ph:"Attention: KPI ... เป้าหมาย ... เพราะ ...\nInterest: ...\nDesire: ...\nAction: ...",
+  model:["Attention: Reach 100,000 คนใน 2 เดือน เพราะต้องให้คนกรุงเทพฯ รู้จักแบรนด์ก่อน","Interest: Engagement Rate 5% หรือ CTR 2% เพราะบอกว่าเนื้อหาน่าสนใจจริง","Desire: ผู้เพิ่มเพื่อน LINE OA 1,500 คน และ Lead ที่ทักถามราคา","Action: ยอดขาย 300,000 บาท/เดือนภายใน 6 เดือน, Conversion Rate 8%, ROI ไม่ต่ำกว่า 100%"] }
+];
+
+var RS = /เพราะ|เนื่องจาก|จึง|เพื่อ|ดังนั้น|เหตุผล|ทำให้/g;
+var FACT_IN = [/24 ?(ชม|ชั่วโมง)|สดใหม่|ผักสด/, /ใบรับรอง|ปลอดสาร|มาตรฐาน/, /เชี่ยวชาญ/, /ขนส่ง/, /งบ|15,?000/, /คอนเทนต์|ไม่มีทีม|ทีม/, /รู้จัก|ชื่อเสียง|การรับรู้/];
+var FACT_OUT = [/สุขภาพ/, /meal ?prep|คลีน|ลดน้ำหนัก/, /กรุงเทพ|กทม|คอนโด/, /ส่งของ|เดลิเวอรี|ออนไลน์|แพลตฟอร์ม/, /ซูเปอร์|ออร์แกนิก|ราคาถูก|ราคาต่ำ/, /ผันผวน|ฤดูกาล|สภาพอากาศ|ภัยแล้ง/, /คู่แข่ง|ฟาร์มอื่น/];
+var FACT_ALL = FACT_IN.concat(FACT_OUT);
+
+function has(re) { return function (t) { return re.test(t) ? 1 : 0; }; }
+function nset(t, list) { var n = 0; for (var i = 0; i < list.length; i++) if (list[i].test(t)) n++; return n; }
+function tier(n, steps) { var r = 0; for (var i = 0; i < steps.length; i++) if (n >= steps[i][0]) r = steps[i][1]; return r; }
+function setf(list, steps) { return function (t) { return tier(nset(t, list), steps); }; }
+function nmatch(t, re) { var m = t.match(re); return m ? m.length : 0; }
+
+var CHECKS = {
+1: [
+ { l:"มีส่วนจุดแข็ง (S)", p:2, tip:"ยังไม่พบหัวข้อจุดแข็ง ให้เขียนชัดว่า 'จุดแข็ง' หรือ S", f:has(/จุดแข็ง|strength|\bs1\b|\(s\)/) },
+ { l:"มีส่วนจุดอ่อน (W)", p:2, tip:"ยังไม่พบหัวข้อจุดอ่อน", f:has(/จุดอ่อน|weakness|\bw1\b|\(w\)/) },
+ { l:"มีส่วนโอกาส (O)", p:2, tip:"ยังไม่พบหัวข้อโอกาส", f:has(/โอกาส|opportunit|\bo1\b|\(o\)/) },
+ { l:"มีส่วนอุปสรรค (T)", p:2, tip:"ยังไม่พบหัวข้ออุปสรรค", f:has(/อุปสรรค|ภัยคุกคาม|threat|\bt1\b|\(t\)/) },
+ { l:"แยกปัจจัยภายในและภายนอก", p:2, tip:"ควรระบุว่า S และ W เป็นปัจจัยภายใน ส่วน O และ T เป็นปัจจัยภายนอก", f:function(t){ return (/ภายใน|internal/.test(t) ? .5 : 0) + (/ภายนอก|external/.test(t) ? .5 : 0); } },
+ { l:"ใช้ข้อมูลภายในจากเคส (S และ W)", p:2, tip:"จุดแข็งและจุดอ่อนต้องมาจากเคส เช่น ส่งใน 24 ชม. ใบรับรอง งบ 15,000 ไม่มีทีมคอนเทนต์ ค่าขนส่ง", f:setf(FACT_IN, [[1,.5],[3,1]]) },
+ { l:"ใช้ข้อมูลภายนอกจากเคส (O และ T)", p:2, tip:"โอกาสและอุปสรรคต้องมาจากเคส เช่น เทรนด์สุขภาพ ซูเปอร์มาร์เก็ตออร์แกนิก ฟาร์มอื่น ฤดูกาล", f:setf(FACT_OUT, [[1,.5],[3,1]]) },
+ { l:"ใส่รหัสกำกับ (S1, W1, O1, T1)", p:1, tip:"ใส่รหัสกำกับแต่ละข้อ จะอ้างอิงต่อใน TOWS ได้ง่าย", f:has(/\b[swot][1-9]\b/) }
+],
+2: [
+ { l:"มีกลยุทธ์ SO (เชิงรุก)", p:3, tip:"ยังไม่พบ SO ใช้จุดแข็งฉวยโอกาส", f:has(/\bso\b|เชิงรุก/) },
+ { l:"มีกลยุทธ์ WO (ปรับปรุง)", p:3, tip:"ยังไม่พบ WO แก้จุดอ่อนโดยใช้โอกาส", f:has(/\bwo\b|เชิงแก้ไข|ปรับปรุง|พลิกฟื้น/) },
+ { l:"มีกลยุทธ์ ST (ป้องกัน)", p:3, tip:"ยังไม่พบ ST ใช้จุดแข็งรับมืออุปสรรค", f:has(/\bst\b|เชิงป้องกัน|ป้องกัน/) },
+ { l:"มีกลยุทธ์ WT (ถอยตั้งหลัก)", p:3, tip:"ยังไม่พบ WT ลดจุดอ่อนและหลบอุปสรรค", f:has(/\bwt\b|ถอย|ตั้งรับ|ลดความเสี่ยง|หลีกเลี่ยง/) },
+ { l:"อธิบายเหตุผลของกลยุทธ์", p:4, tip:"ข้อสอบเน้นเหตุผล ให้เขียนว่า 'เพราะ...จึง...' อย่างน้อยทุกกลยุทธ์", f:function(t){ return tier(nmatch(t, RS), [[1,.25],[2,.5],[4,1]]); } },
+ { l:"เชื่อมกลยุทธ์กับข้อมูลเคสหรือรหัส SWOT", p:4, tip:"อ้างปัจจัยที่จับคู่ เช่น S1 + O1 หรือพูดถึงข้อมูลจริงของเคส", f:function(t){ var a = tier(nset(t, FACT_ALL), [[2,.5],[4,1]]); var b = /\b[swot][1-9]\b/.test(t) ? 1 : 0; return Math.max(a, b); } }
+],
+3: [
+ { l:"Segmentation: เกณฑ์แบ่งตลาด", p:3, tip:"ระบุเกณฑ์แบ่งตลาดอย่างน้อย 2 แบบ เช่น ประชากรศาสตร์ ภูมิศาสตร์ จิตวิทยา พฤติกรรม", f:function(t){ var n = nset(t, [/ภูมิศาสตร์/, /ประชากรศาสตร์|อายุ|รายได้/, /จิตวิทยา|ไลฟ์สไตล์|ค่านิยม/, /พฤติกรรม/]); return tier(n, [[1,.4],[2,1]]); } },
+ { l:"Targeting: เลือกกลุ่มเป้าหมาย", p:3, tip:"ระบุกลุ่มเป้าหมายที่เลือกให้ชัด พร้อมเหตุผล", f:has(/กลุ่มเป้าหมาย|targeting|เลือกตลาด|เป้าหมายหลัก/) },
+ { l:"Positioning: ตำแหน่งสินค้า", p:3, tip:"เขียนข้อความวางตำแหน่งที่ต่างจากคู่แข่ง เช่น สดจากฟาร์มส่งใน 24 ชม.", f:has(/positioning|วางตำแหน่ง|ตำแหน่งสินค้า|จุดยืน|ตำแหน่งแบรนด์/) },
+ { l:"Persona: ชื่อหรืออายุ", p:1, tip:"ใส่ชื่อและอายุของ Persona", f:has(/อายุ|\d+ ?ปี/) },
+ { l:"Persona: อาชีพหรือรายได้", p:1, tip:"ใส่อาชีพและรายได้", f:has(/อาชีพ|รายได้|เงินเดือน|พนักงาน|ออฟฟิศ/) },
+ { l:"Persona: ไลฟ์สไตล์", p:1, tip:"อธิบายไลฟ์สไตล์และพฤติกรรม", f:has(/ไลฟ์สไตล์|ชอบ|พฤติกรรม|ทำอาหาร|ออกกำลัง/) },
+ { l:"Persona: Pain Point", p:1, tip:"ระบุปัญหาของลูกค้า เช่น หาผักสดไม่ได้ ไม่เชื่อถือป้ายออร์แกนิก", f:has(/pain ?point|ปัญหา|ความกังวล|ไม่มั่นใจ|ไม่สะดวก/) },
+ { l:"Persona: เป้าหมายหรือความต้องการ", p:1, tip:"ระบุสิ่งที่ลูกค้าอยากได้", f:has(/เป้าหมาย|ต้องการ|อยากได้|goal/) },
+ { l:"Persona: ช่องทางที่ใช้", p:1, tip:"ระบุแพลตฟอร์มที่ Persona ใช้ เช่น Facebook TikTok LINE", f:has(/ช่องทาง|facebook|เฟซบุ๊ก|instagram|tiktok|line|ไลน์|youtube/) }
+],
+4: [
+ { l:"Attention: ดึงความสนใจ", p:2, tip:"ยังไม่พบขั้น Attention", f:has(/attention|ดึงความสนใจ|ดึงดูด|สร้างการรับรู้|การรับรู้/) },
+ { l:"Interest: สร้างความสนใจ", p:2, tip:"ยังไม่พบขั้น Interest", f:has(/interest|สร้างความสนใจ|ให้ความรู้|เล่าเรื่อง/) },
+ { l:"Desire: สร้างความอยากได้", p:2, tip:"ยังไม่พบขั้น Desire", f:has(/desire|ความอยาก|อยากได้|ความต้องการ/) },
+ { l:"Action: กระตุ้นให้ซื้อ", p:2, tip:"ยังไม่พบขั้น Action", f:has(/action|ตัดสินใจซื้อ|สั่งซื้อ|กระตุ้นการซื้อ|ปิดการขาย/) },
+ { l:"ระบุช่องทางในแต่ละขั้น", p:6, tip:"ต้องบอกช่องทางทุกขั้น เช่น TikTok, Facebook Ads, เพจ, YouTube, อินฟลูเอนเซอร์, LINE OA", f:setf([/tiktok|ติ๊กต่อก/, /facebook|เฟซบุ๊ก|เฟสบุ๊ก/, /instagram|\big\b/, /youtube|ยูทูบ/, /line|ไลน์/, /โฆษณา|\bads\b/, /อินฟลูเอนเซอร์|influencer|รีวิวเวอร์/, /เพจ|เว็บไซต์|แพลตฟอร์ม|shopee|lazada|grab/], [[1,.17],[2,.5],[4,1]]) },
+ { l:"ระบุเนื้อหาหรือข้อความสื่อสาร", p:3, tip:"บอกว่าแต่ละขั้นสื่ออะไร เช่น คลิปสั้น สูตรอาหาร รีวิว ส่วนลด คูปอง", f:setf([/คลิป|วิดีโอ/, /สูตร|บทความ|ความรู้/, /รีวิว/, /โปรโมชัน|โปรโมชั่น|ส่วนลด|คูปอง/, /ทดลอง|ตัวอย่าง|แจกฟรี|ส่งฟรี/, /แคปชัน|คอนเทนต์|เรื่องเล่า/], [[1,.34],[2,.67],[3,1]]) },
+ { l:"สอดคล้องกับกลุ่มเป้าหมายและเคส", p:3, tip:"ให้เนื้อหาและช่องทางตรงกับคนทำงานกรุงเทพฯ ที่ใส่ใจสุขภาพ", f:setf([/คนทำงาน|ออฟฟิศ|มนุษย์เงินเดือน/, /กรุงเทพ|กทม|คอนโด/, /สุขภาพ|คลีน|meal ?prep/, /สด|24 ?ชม|ปลอดสาร/], [[1,.5],[2,1]]) }
+],
+5: [
+ { l:"อธิบาย Paid Media", p:2, tip:"ยังไม่พบ Paid คือสื่อที่จ่ายเงินซื้อ", f:has(/paid|จ่ายเงิน|ซื้อสื่อ|สื่อที่ต้องจ่าย/) },
+ { l:"อธิบาย Owned Media", p:2, tip:"ยังไม่พบ Owned คือสื่อของแบรนด์เอง", f:has(/owned|ของตัวเอง|ของเรา|เป็นเจ้าของ|สื่อของแบรนด์/) },
+ { l:"อธิบาย Earned Media", p:2, tip:"ยังไม่พบ Earned คือสื่อที่คนอื่นพูดถึงโดยไม่ต้องจ่าย", f:has(/earned|ไม่ต้องจ่าย|ได้มาฟรี|ปากต่อปาก|บอกต่อ|สื่อที่ได้รับ/) },
+ { l:"ตัวอย่าง Paid ที่เหมาะกับเคส", p:1, tip:"เช่น โฆษณา Facebook/TikTok หรือจ้างอินฟลูเอนเซอร์", f:has(/โฆษณา|\bads\b|อินฟลูเอนเซอร์|influencer|ค่าโฆษณา/) },
+ { l:"ตัวอย่าง Owned ที่เหมาะกับเคส", p:1, tip:"เช่น เพจ LINE OA เว็บไซต์ บรรจุภัณฑ์", f:has(/เพจ|เว็บไซต์|line ?oa|ไลน์|บรรจุภัณฑ์|ช่อง youtube|อีเมล/) },
+ { l:"ตัวอย่าง Earned ที่เหมาะกับเคส", p:1, tip:"เช่น รีวิวลูกค้า การแชร์ ข่าว", f:has(/รีวิว|แชร์|ข่าว|ประชาสัมพันธ์|ไวรัล|ugc|ปากต่อปาก/) },
+ { l:"ระบุสัดส่วนหรือจำนวนงบประมาณ", p:1, tip:"แบ่งงบ 60,000 บาทให้แต่ละกลุ่ม", f:has(/\d ?%|เปอร์เซ็นต์|\d[\d,]* ?บาท|สัดส่วน/) }
+],
+6: [
+ { l:"KPI ขั้น Attention", p:2, tip:"เช่น Reach, Impression, ยอดวิว", f:has(/reach|impression|การเข้าถึง|การมองเห็น|ยอดวิว|view/) },
+ { l:"KPI ขั้น Interest", p:2, tip:"เช่น Engagement Rate, CTR, ยอดคลิก, เวลาที่ใช้ดูคอนเทนต์", f:has(/engagement|ctr|อัตราการคลิก|คลิก|ไลก์|คอมเมนต์|แชร์|เวลาที่ใช้/) },
+ { l:"KPI ขั้น Desire", p:2, tip:"เช่น จำนวน Lead, ผู้เพิ่มเพื่อน LINE OA, ผู้ลงทะเบียนทดลอง", f:has(/lead|เพิ่มเพื่อน|ผู้ติดตาม|ลงทะเบียน|สอบถาม|ทักแชท|ทดลอง|inbox/) },
+ { l:"KPI ขั้น Action", p:2, tip:"เช่น ยอดขาย, Conversion Rate, ROI, จำนวนลูกค้าใหม่", f:has(/ยอดขาย|conversion|ยอดสั่งซื้อ|roi|cac|ลูกค้าใหม่|คำสั่งซื้อ|ออเดอร์/) },
+ { l:"มีเป้าหมายเป็นตัวเลข", p:4, tip:"ทุก KPI ต้องมีตัวเลขเป้าหมาย เช่น Reach 100,000 คน, CTR 2%", f:function(t){ return tier(nmatch(t, /\d[\d,\.]*\s?(%|บาท|คน|ครั้ง|ราย|ออเดอร์|ชิ้น|เท่า|วิว|ยอด)/g), [[1,.25],[2,.5],[4,1]]); } },
+ { l:"บอกความหมายหรือสูตรของ KPI", p:2, tip:"เช่น CTR = คลิก ÷ Impression x 100", f:has(/=|÷|สูตร|หมายถึง|คำนวณ|คือ/) },
+ { l:"อธิบายเหตุผลที่เลือก KPI", p:3, tip:"เขียนว่า 'เลือก...เพราะวัด...'", f:function(t){ return tier(nmatch(t, RS), [[1,.34],[2,.67],[3,1]]); } },
+ { l:"ระบุกรอบเวลา", p:3, tip:"เช่น ภายใน 2 เดือน หรือ 6 เดือน ตามเป้าหมายของเคส", f:has(/เดือน|สัปดาห์|ไตรมาส|ภายใน|\d+ ?วัน/) }
+]
+};
+
+var LS = 'bairiao-exam-v1';
+function load() { try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { return {}; } }
+function save(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
+var answers = load();
+
+var host = document.getElementById('questions');
+ITEMS.forEach(function (it) {
+  var s = document.createElement('section');
+  s.className = 'q';
+  s.innerHTML = '<div class="qhead"><h2>' + it.title + '</h2><span class="pts">' + fmt(it.max * 0.3) + ' คะแนน</span></div>' +
+    '<p>' + it.prompt + '</p><p class="hint">' + it.hint + '</p>' +
+    '<textarea id="a' + it.id + '" aria-label="' + it.title + '" placeholder="' + it.ph.replace(/\n/g, '&#10;') + '"></textarea>' +
+    '<span class="count" id="c' + it.id + '">0 ตัวอักษร</span>';
+  host.appendChild(s);
+  var ta = s.querySelector('textarea');
+  ta.value = answers[it.id] || '';
+  var cnt = s.querySelector('.count');
+  function upd() { cnt.textContent = ta.value.length + ' ตัวอักษร'; }
+  upd();
+  ta.addEventListener('input', function () { answers[it.id] = ta.value; save(answers); upd(); document.getElementById('err').textContent = ''; });
+});
+
+function grade(it, raw) {
+  var t = raw.toLowerCase();
+  var rows = [], sum = 0;
+  CHECKS[it.id].forEach(function (c) {
+    var fr = t.trim() ? Math.max(0, Math.min(1, c.f(t))) : 0;
+    var got = Math.round(c.p * fr * 10) / 10;
+    sum += got;
+    rows.push({ l: c.l, p: c.p, got: got, fr: fr, tip: c.tip });
+  });
+  var short = false;
+  var final = sum;
+  if (short && raw.trim()) final = sum * 0.6;
+  final = Math.round(final * 10) / 10;
+  return { it: it, rows: rows, raw: sum, score: final, short: short && !!raw.trim(), empty: !raw.trim() };
+}
+
+function fmt(n) { return (Math.round(n * 10) / 10).toString(); }
+
+function render(results) {
+  var total = results.reduce(function (a, r) { return a + r.score; }, 0);
+  total = Math.round(total);
+  var v = total >= 85 ? ['ยอดเยี่ยม', 'ครบและมีเหตุผลดี ลองเช็กจุดที่เหลือเพื่อเก็บคะแนนเต็ม']
+        : total >= 70 ? ['ดี', 'โครงคำตอบถูกต้อง เหลือเติมรายละเอียดและเหตุผลบางจุด']
+        : total >= 50 ? ['พอใช้', 'ได้พื้นฐานแล้ว แต่ยังขาดหลายองค์ประกอบ ดูรายการ "ขาด" ด้านล่าง']
+        : ['ยังขาดหลายจุด', 'ทบทวนสรุปแล้วเขียนใหม่ทีละข้อ เริ่มจากข้อที่คะแนนต่ำสุด'];
+  var h = '<div class="total"><div class="big">' + fmt(total * 0.3) + '<small> / 30</small></div><div class="verdict"><b>' + v[0] + '</b>' + v[1] + '</div></div>';
+  h += '<div class="note">ระบบตรวจจากคำสำคัญและองค์ประกอบที่ต้องมี ไม่ได้อ่านความหมายทั้งหมด คำตอบที่เขียนถูกแต่ใช้คำต่างจากที่คาดอาจได้คะแนนต่ำกว่าจริง กดปุ่มคัดลอกคำตอบแล้วส่งในแชตเพื่อให้ Claude ตรวจละเอียดอีกรอบได้</div>';
+  results.forEach(function (r) {
+    var pct = r.it.max ? Math.round(r.score / r.it.max * 100) : 0;
+    h += '<div class="rcard"><div class="rtop"><h3>' + r.it.title + '</h3><span class="rscore">' + fmt(r.score * 0.3) + ' / ' + fmt(r.it.max * 0.3) + '</span></div>';
+    h += '<div class="meter" role="img" aria-label="' + pct + ' เปอร์เซ็นต์"><i style="width:' + pct + '%"></i></div>';
+    if (r.empty) h += '<p class="err">ยังไม่ได้เขียนคำตอบข้อนี้</p>';
+    h += '<ul class="checks">';
+    r.rows.forEach(function (c) {
+      var cls = c.fr >= 0.99 ? 'ok' : (c.fr > 0 ? 'part' : 'no');
+      var lab = c.fr >= 0.99 ? 'ครบ' : (c.fr > 0 ? 'บางส่วน' : 'ขาด');
+      h += '<li><span class="tag ' + cls + '">' + lab + '</span><span>' + c.l + ' (' + fmt(c.got * 0.3) + '/' + fmt(c.p * 0.3) + ')' + (c.fr < 0.99 ? '<span class="tip">' + c.tip + '</span>' : '') + '</span></li>';
+    });
+    h += '</ul><details><summary>ดูแนวคำตอบที่ควรมี</summary><ul>';
+    r.it.model.forEach(function (m) { h += '<li>' + m + '</li>'; });
+    h += '</ul></details></div>';
+  });
+  h += '<div class="bar"><button id="copy" type="button">คัดลอกคำตอบเพื่อส่งให้ Claude ตรวจ</button><button id="retry" type="button" class="ghost">กลับไปแก้คำตอบ</button><span class="hint" id="copymsg" role="status"></span></div>';
+  var rep = document.getElementById('report');
+  rep.innerHTML = h;
+  rep.hidden = false;
+  document.getElementById('retry').addEventListener('click', function () {
+    rep.hidden = true;
+    document.getElementById('questions').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('copy').addEventListener('click', function () {
+    var txt = 'ช่วยตรวจข้อสอบเขียนเคส "ใบเขียวฟาร์ม" ให้ละเอียด ให้คะแนนเต็ม 30 พร้อมบอกจุดที่ผิดและขาด\n\n' +
+      ITEMS.map(function (i) { return i.title + ' (' + fmt(i.max * 0.3) + ' คะแนน)\n' + (answers[i.id] || '(ไม่ได้ตอบ)'); }).join('\n\n');
+    var msg = document.getElementById('copymsg');
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.cssText = 'width:100%;height:120px'; msg.parentNode.appendChild(ta); ta.select();
+      msg.textContent = 'คัดลอกอัตโนมัติไม่ได้ เลือกข้อความในช่องแล้วคัดลอกเอง';
+    }
+    try { navigator.clipboard.writeText(txt).then(function () { msg.textContent = 'คัดลอกแล้ว วางในแชตได้เลย'; }, fallback); } catch (e) { fallback(); }
+  });
+  rep.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.getElementById('submit').addEventListener('click', function () {
+  var any = ITEMS.some(function (i) { return (answers[i.id] || '').trim(); });
+  if (!any) { document.getElementById('err').textContent = 'เขียนคำตอบอย่างน้อย 1 ข้อก่อนส่ง'; return; }
+  render(ITEMS.map(function (i) { return grade(i, answers[i.id] || ''); }));
+});
+document.getElementById('clear').addEventListener('click', function () {
+  answers = {}; save(answers);
+  ITEMS.forEach(function (i) { document.getElementById('a' + i.id).value = ''; document.getElementById('c' + i.id).textContent = '0 ตัวอักษร'; });
+  document.getElementById('report').hidden = true;
+  document.getElementById('err').textContent = '';
+});
+</script>
+
+</body></html>
